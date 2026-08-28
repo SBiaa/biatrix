@@ -58,7 +58,7 @@ export function CityAutocomplete({ selectedCity, onSelectCity }: CityAutocomplet
 
   return (
     <div ref={containerRef} className="relative">
-      <label htmlFor="city-input" className="mb-1 block text-sm font-medium text-slate-700">
+      <label htmlFor="city-input" className="mb-1.5 block text-body-s font-semibold text-text-primary">
         Cidade de nascimento
       </label>
       <input
@@ -72,19 +72,19 @@ export function CityAutocomplete({ selectedCity, onSelectCity }: CityAutocomplet
           onSelectCity(null);
         }}
         onFocus={() => results.length > 0 && setIsOpen(true)}
-        className="w-full rounded-md border border-slate-300 px-3 py-2 text-sm shadow-sm focus:border-indigo-500 focus:outline-none focus:ring-1 focus:ring-indigo-500"
+        className="w-full rounded-sm border-[1.5px] border-border-default bg-surface-card px-3.5 py-3 font-body text-body-m text-text-primary outline-none transition-colors duration-fast ease-standard focus:border-border-focus"
         required
       />
       {isLoading && (
-        <span className="absolute right-3 top-9 text-xs text-slate-400">buscando...</span>
+        <span className="absolute top-9 right-3.5 text-caption text-text-muted">buscando...</span>
       )}
       {isOpen && results.length > 0 && (
-        <ul className="absolute z-10 mt-1 max-h-64 w-full overflow-auto rounded-md border border-slate-200 bg-white shadow-lg">
+        <ul className="absolute z-10 mt-1.5 max-h-64 w-full overflow-auto rounded-sm border border-border-subtle bg-surface-card shadow-md">
           {results.map((city) => (
             <li key={city.id}>
               <button
                 type="button"
-                className="block w-full px-3 py-2 text-left text-sm hover:bg-indigo-50"
+                className="block w-full px-3.5 py-2.5 text-left text-body-s text-text-primary transition-colors duration-fast ease-standard hover:bg-surface-sunken"
                 onClick={() => {
                   onSelectCity(city);
                   setQuery(formatCityLabel(city));
@@ -92,7 +92,7 @@ export function CityAutocomplete({ selectedCity, onSelectCity }: CityAutocomplet
                 }}
               >
                 {formatCityLabel(city)}
-                <span className="ml-2 text-xs text-slate-400">
+                <span className="ml-2 text-caption text-text-muted">
                   {city.latitude.toFixed(2)}, {city.longitude.toFixed(2)}
                 </span>
               </button>
@@ -101,9 +101,7 @@ export function CityAutocomplete({ selectedCity, onSelectCity }: CityAutocomplet
         </ul>
       )}
       {selectedCity && (
-        <p className="mt-1 text-xs text-slate-500">
-          Fuso horário: {selectedCity.timezone}
-        </p>
+        <p className="mt-1.5 text-caption text-text-muted">Fuso horário: {selectedCity.timezone}</p>
       )}
     </div>
   );

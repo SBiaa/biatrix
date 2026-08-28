@@ -1,9 +1,15 @@
 import { NatalChartApp } from "@/components/NatalChartApp";
+import { SiteFooter } from "@/components/SiteFooter";
+import { SiteHeader } from "@/components/SiteHeader";
 
 export default function Home() {
   return (
-    <main className="flex-1 bg-slate-100">
-      <NatalChartApp />
-    </main>
+    <>
+      <SiteHeader />
+      <main className="flex-1">
+        <NatalChartApp />
+      </main>
+      <SiteFooter />
+    </>
   );
 }
