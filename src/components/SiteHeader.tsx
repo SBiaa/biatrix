@@ -3,8 +3,7 @@ import Link from "next/link";
 
 const navLinks = [
   { href: "/", label: "Início" },
-  { href: "/servicos", label: "Serviços" },
-  { href: "/agendar", label: "Agendar" },
+  { href: "/servicos", label: "Tiragens" },
   { href: "/blog", label: "Blog" },
   { href: "/mapa-astral", label: "Mapa Astral" },
 ];

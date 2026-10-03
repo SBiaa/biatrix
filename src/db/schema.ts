@@ -1,38 +1,4 @@
-import {
-  boolean,
-  date,
-  pgTable,
-  text,
-  time,
-  timestamp,
-  uuid,
-  varchar,
-} from "drizzle-orm/pg-core";
-
-export const slotStatusValues = ["open", "booked", "cancelled"] as const;
-export type SlotStatus = (typeof slotStatusValues)[number];
-
-export const availabilitySlots = pgTable("availability_slots", {
-  id: uuid("id").primaryKey().defaultRandom(),
-  date: date("date", { mode: "string" }).notNull(),
-  startTime: time("start_time").notNull(),
-  endTime: time("end_time").notNull(),
-  status: varchar("status", { length: 16 }).notNull().default("open"),
-  createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
-});
-
-export const bookings = pgTable("bookings", {
-  id: uuid("id").primaryKey().defaultRandom(),
-  slotId: uuid("slot_id")
-    .notNull()
-    .unique()
-    .references(() => availabilitySlots.id, { onDelete: "cascade" }),
-  clientName: varchar("client_name", { length: 200 }).notNull(),
-  clientEmail: varchar("client_email", { length: 320 }).notNull(),
-  clientPhone: varchar("client_phone", { length: 40 }),
-  notes: text("notes"),
-  createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
-});
+import { boolean, pgTable, text, timestamp, uuid, varchar } from "drizzle-orm/pg-core";
 
 export const posts = pgTable("posts", {
   id: uuid("id").primaryKey().defaultRandom(),

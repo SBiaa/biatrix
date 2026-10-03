@@ -2,45 +2,78 @@ export interface Service {
   slug: string;
   eyebrow: string;
   title: string;
-  summary: string;
+  tagline: string;
   description: string;
-  durationLabel: string;
+  whatYouGet: string;
+  cards: string;
+  audioDuration: string;
+  priceBRL: number;
+  featured?: boolean;
 }
 
-/**
- * Placeholder copy — a dona do site deve revisar título, descrição e duração
- * de cada serviço antes de divulgar.
- */
+export const launchPriceNote = "Preço de estreia · válido no primeiro mês de lançamento";
+
+export const deliveryDeadline = "3 dias";
+
 export const services: Service[] = [
   {
-    slug: "leitura-de-tarot",
-    eyebrow: "Tarô",
-    title: "Leitura de Tarô",
-    summary: "As cartas mostram o caminho. Você decide o passo.",
+    slug: "uma-pergunta-ao-universo",
+    eyebrow: "Porta de entrada",
+    title: "Uma Pergunta ao Universo",
+    tagline: "Uma dúvida engasgada, uma resposta direta ao ponto.",
     description:
-      "Uma leitura aberta ou focada num tema — amor, trabalho, decisões em aberto. As cartas trazem clareza sobre onde você está e o que está por vir.",
-    durationLabel: "45 min",
+      "Quando existe UMA pergunta rodando na sua cabeça e você só quer saber o que as cartas têm a dizer. Sem enrolação. É a leitura mais rápida e acessível, perfeita pra conhecer o trabalho.",
+    whatYouGet:
+      "Um áudio objetivo respondendo à sua pergunta: a situação, o que está influenciando e pra onde a energia aponta.",
+    cards: "3 cartas",
+    audioDuration: "5 a 8 min de áudio",
+    priceBRL: 20,
   },
   {
-    slug: "mapa-astral-comentado",
-    eyebrow: "Astrologia",
-    title: "Mapa Astral Comentado",
-    summary: "Sua carta natal, traduzida em linguagem de vida real.",
+    slug: "leitura-do-coracao",
+    eyebrow: "Amor",
+    title: "Leitura do Coração",
+    tagline: "Pra aquela relação que tira o sono.",
     description:
-      "A partir do seu mapa astral real (planetas, casas e aspectos), interpretamos juntas o que isso significa pra sua personalidade, seus ciclos e as fases atuais. Já calculou seu mapa gratuitamente? Traga o resultado pra consulta.",
-    durationLabel: "60 min",
+      "Tudo que mexe com o coração: amor, relacionamentos, sentimentos. Um mergulho só nessa área, sem desviar do que realmente importa.",
+    whatYouGet:
+      "Um áudio aprofundado sobre como você está, a dinâmica da relação, o que está travando e um conselho das cartas sobre o caminho.",
+    cards: "5 a 7 cartas",
+    audioDuration: "15 a 20 min de áudio",
+    priceBRL: 50,
   },
   {
-    slug: "ritual-personalizado",
-    eyebrow: "Rituais",
-    title: "Ritual Personalizado",
-    summary: "Acenda uma vela. Escreva sua intenção. Comece de novo.",
+    slug: "panorama",
+    eyebrow: "Leitura completa",
+    title: "Panorama",
+    tagline: "Um raio-x das energias ao redor da sua vida agora.",
     description:
-      "Um ritual guiado, desenhado pro seu momento — virada de ciclo, lua nova, uma intenção específica que você quer plantar. Você sai com um passo a passo pra repetir sozinha.",
-    durationLabel: "40 min",
+      "Olha os vários cantos da sua vida (amor, trabalho e finanças, espiritualidade) e fecha com um conselho geral. É a leitura mais longa e profunda.",
+    whatYouGet:
+      "Um panorama de pra onde as coisas estão caminhando e o que merece a sua atenção, em áudio, pra ouvir quantas vezes quiser.",
+    cards: "7 a 10 cartas",
+    audioDuration: "25 a 35 min de áudio",
+    priceBRL: 70,
+    featured: true,
   },
 ];
 
-export function getServiceBySlug(slug: string): Service | undefined {
-  return services.find((service) => service.slug === slug);
+export function formatPrice(priceBRL: number): string {
+  return `R$ ${priceBRL}`;
 }
+
+export const howItWorksSteps = [
+  {
+    title: "Escolha a tiragem",
+    description: "Veja qual das três combina com a sua dúvida de agora.",
+  },
+  {
+    title: "Mande sua pergunta",
+    description:
+      "Chame no Instagram ou no WhatsApp pra combinar o pagamento e enviar a pergunta e o contexto.",
+  },
+  {
+    title: "Receba o áudio",
+    description: `Em até ${deliveryDeadline} a leitura chega gravada. Você ouve quando quiser, quantas vezes quiser. Sem hora marcada.`,
+  },
+];

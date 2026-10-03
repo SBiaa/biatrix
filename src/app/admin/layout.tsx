@@ -2,8 +2,6 @@ import Link from "next/link";
 import { signOutAction } from "@/lib/admin/actions";
 
 const adminLinks = [
-  { href: "/admin", label: "Painel" },
-  { href: "/admin/agenda", label: "Agenda" },
   { href: "/admin/blog", label: "Blog" },
 ];
 

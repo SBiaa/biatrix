@@ -1,8 +1,10 @@
 import Link from "next/link";
 import { HomeHero } from "@/components/HomeHero";
+import { HowItWorks } from "@/components/HowItWorks";
+import { OrderButtons } from "@/components/OrderButtons";
 import { ServiceCard } from "@/components/ServiceCard";
 import { getPublishedPosts } from "@/lib/blog/queries";
-import { services } from "@/lib/content/services";
+import { formatPrice, launchPriceNote, services } from "@/lib/content/services";
 
 function formatDate(date: Date | null): string {
   if (!date) return "";
@@ -18,25 +20,44 @@ export default async function Home() {
 
       <section className="mx-auto max-w-content px-6 py-16 sm:py-20">
         <p className="font-accent text-eyebrow uppercase tracking-eyebrow text-text-muted">
-          ✦ O que eu ofereço
+          ✦ As tiragens
         </p>
         <h2 className="mt-3 max-w-lg font-display text-display-m leading-heading text-text-primary">
-          Um caminho pra cada pergunta
+          Um caminho pra cada dúvida
         </h2>
+        <p className="mt-3 text-body-s text-text-muted">{launchPriceNote}</p>
         <div className="mt-10 grid grid-cols-1 gap-5 sm:grid-cols-3">
           {services.map((service) => (
             <ServiceCard
               key={service.slug}
               eyebrow={service.eyebrow}
               title={service.title}
-              description={service.summary}
+              description={service.tagline}
+              price={formatPrice(service.priceBRL)}
               href="/servicos"
             />
           ))}
         </div>
       </section>
 
-      <section className="border-y border-border-subtle bg-surface-sunken px-6 py-16 sm:py-20">
+      <section
+        id="como-funciona"
+        className="border-y border-border-subtle bg-surface-sunken px-6 py-16 sm:py-20"
+      >
+        <div className="mx-auto max-w-content">
+          <p className="font-accent text-eyebrow uppercase tracking-eyebrow text-text-muted">
+            ✦ Como funciona
+          </p>
+          <h2 className="mt-3 font-display text-display-m leading-heading text-text-primary">
+            Sem hora marcada. Você ouve quando quiser.
+          </h2>
+          <div className="mt-10">
+            <HowItWorks />
+          </div>
+        </div>
+      </section>
+
+      <section className="px-6 py-16 sm:py-20">
         <div className="mx-auto grid max-w-content grid-cols-1 items-center gap-8 sm:grid-cols-2">
           <div>
             <p className="font-accent text-eyebrow uppercase tracking-eyebrow text-text-muted">
@@ -47,7 +68,7 @@ export default async function Home() {
             </h2>
             <p className="mt-4 max-w-md text-body-m leading-body text-text-secondary">
               Data, hora e local de nascimento — sem achismo, com posições planetárias de
-              verdade. Depois, traga o resultado pra uma consulta comentada.
+              verdade, de graça. Um bom jeito de começar a se conhecer pelos astros.
             </p>
             <Link
               href="/mapa-astral"
@@ -91,16 +112,19 @@ export default async function Home() {
 
       <section className="mx-auto max-w-content-narrow px-6 py-16 text-center sm:py-20">
         <p className="font-accent text-eyebrow uppercase tracking-eyebrow text-text-muted">
-          ✦ Pronta pra sua leitura?
+          ✦ Pronta pra ver seu caminho?
         </p>
         <h2 className="mt-3 font-display text-display-m leading-heading text-text-primary italic">
-          A intuição também se treina
+          As cartas já estão na mesa
         </h2>
+        <div className="mt-6 flex justify-center">
+          <OrderButtons />
+        </div>
         <Link
-          href="/agendar"
-          className="mt-6 inline-flex rounded-full bg-accent-primary px-7 py-3.5 font-body text-body-m font-semibold text-white transition-all duration-fast ease-standard hover:-translate-y-px hover:brightness-110"
+          href="/servicos"
+          className="mt-4 inline-block text-body-s font-semibold text-accent-primary hover:underline"
         >
-          Agendar consulta
+          Ver todas as tiragens →
         </Link>
       </section>
     </div>

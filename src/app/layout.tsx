@@ -23,11 +23,11 @@ const manrope = Manrope({
 
 export const metadata: Metadata = {
   title: {
-    default: "TrixBia · Tarô, Astrologia e Rituais",
+    default: "TrixBia · Tarô em áudio",
     template: "%s · TrixBia",
   },
   description:
-    "Consultas de tarô e astrologia com a TrixBia — agende sua leitura, calcule seu mapa astral e acompanhe o blog.",
+    "Leituras de tarô em áudio, com tradição celta. Escolha sua tiragem, calcule seu mapa astral e acompanhe o blog.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
