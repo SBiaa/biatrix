@@ -157,3 +157,57 @@ body {
   background: var(--color-surface-canvas);
   color: var(--color-text-primary);
 }
+
+/* Rendered Markdown body (blog posts) — brand-styled prose. */
+.prose-post :where(h1, h2, h3) {
+  font-family: var(--font-display);
+  color: var(--color-text-primary);
+  line-height: var(--leading-heading);
+  margin-top: 1.5em;
+  margin-bottom: 0.5em;
+}
+.prose-post h1 {
+  font-size: var(--text-heading-l);
+}
+.prose-post h2 {
+  font-size: var(--text-heading-m);
+}
+.prose-post h3 {
+  font-size: var(--text-heading-s);
+}
+.prose-post p {
+  margin: 1em 0;
+}
+.prose-post a {
+  color: var(--color-text-link);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.prose-post a:hover {
+  color: var(--color-text-link-hover);
+}
+.prose-post strong {
+  font-weight: var(--weight-semibold);
+}
+.prose-post ul,
+.prose-post ol {
+  margin: 1em 0;
+  padding-left: 1.5em;
+}
+.prose-post ul {
+  list-style: disc;
+}
+.prose-post ol {
+  list-style: decimal;
+}
+.prose-post blockquote {
+  border-left: 2px solid var(--color-border-strong);
+  padding-left: 1em;
+  margin: 1.5em 0;
+  font-style: italic;
+  color: var(--color-text-secondary);
+}
+.prose-post img {
+  border-radius: var(--radius-md);
+  margin: 1.5em 0;
+}

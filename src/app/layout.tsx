@@ -22,8 +22,12 @@ const manrope = Manrope({
 });
 
 export const metadata: Metadata = {
-  title: "TrixBia · Mapa Astral",
-  description: "Calcule seu mapa astral com posições planetárias reais, direto dos astros.",
+  title: {
+    default: "TrixBia · Tarô, Astrologia e Rituais",
+    template: "%s · TrixBia",
+  },
+  description:
+    "Consultas de tarô e astrologia com a TrixBia — agende sua leitura, calcule seu mapa astral e acompanhe o blog.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
