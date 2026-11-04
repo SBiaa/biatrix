@@ -29,15 +29,3 @@ export function linkInstagram(): string | null {
 export function linkLoja(): string | null {
   return contato.lojaEntreMundos.trim() || null;
 }
-
-/** Links de pedido usados pela página /servicos (antiga). */
-export function getOrderLinks(serviceTitle?: string) {
-  const links: { label: string; href: string }[] = [];
-  const whatsapp = linkWhatsApp(
-    serviceTitle
-      ? `Oi, Bia! Escolhi a leitura "${serviceTitle}". Como faço o pedido?`
-      : "Oi, Bia! Quero pedir uma leitura de tarô.",
-  );
-  if (whatsapp) links.push({ label: "Pedir pelo WhatsApp", href: whatsapp });
-  return links;
-}
