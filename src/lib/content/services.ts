@@ -1,3 +1,5 @@
+import { precos } from "@/config/precos";
+
 export interface Service {
   slug: string;
   eyebrow: string;
@@ -27,7 +29,7 @@ export const services: Service[] = [
       "Um áudio objetivo respondendo à sua pergunta: a situação, o que está influenciando e pra onde a energia aponta.",
     cards: "3 cartas",
     audioDuration: "5 a 8 min de áudio",
-    priceBRL: 20,
+    priceBRL: precos.umaPerguntaAoUniverso,
   },
   {
     slug: "leitura-do-coracao",
@@ -40,7 +42,7 @@ export const services: Service[] = [
       "Um áudio aprofundado sobre como você está, a dinâmica da relação, o que está travando e um conselho das cartas sobre o caminho.",
     cards: "5 a 7 cartas",
     audioDuration: "15 a 20 min de áudio",
-    priceBRL: 50,
+    priceBRL: precos.leituraDoCoracao,
   },
   {
     slug: "panorama",
@@ -53,7 +55,7 @@ export const services: Service[] = [
       "Um panorama de pra onde as coisas estão caminhando e o que merece a sua atenção, em áudio, pra ouvir quantas vezes quiser.",
     cards: "7 a 10 cartas",
     audioDuration: "25 a 35 min de áudio",
-    priceBRL: 70,
+    priceBRL: precos.panorama,
     featured: true,
   },
 ];
