@@ -245,3 +245,9 @@ html {
   border-radius: var(--radius-md);
   margin: 1.5em 0;
 }
+
+/* Foco visível em links e botões (teclado). */
+:focus-visible {
+  outline: 2px solid var(--color-magenta-noite);
+  outline-offset: 3px;
+}
