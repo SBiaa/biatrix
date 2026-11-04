@@ -12,7 +12,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
         <div className="mx-auto flex max-w-content items-center justify-between px-6 py-3">
           <div className="flex items-center gap-8">
             <span className="font-accent text-eyebrow uppercase tracking-eyebrow text-text-on-inverse">
-              TrixBia Admin
+              Bia Tarot · Admin
             </span>
             <nav className="flex gap-6 font-body text-body-s font-semibold text-mauve-100">
               {adminLinks.map((link) => (

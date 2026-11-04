@@ -15,7 +15,7 @@ export function SiteHeader() {
         <Link href="/">
           <Image
             src="/brand/logo/trixbia-logo-full.png"
-            alt="TrixBia"
+            alt="Bia Tarot"
             width={2793}
             height={2174}
             priority

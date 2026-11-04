@@ -11,7 +11,7 @@ export function SiteFooter() {
         className="mx-auto mb-5 w-56 opacity-80"
       />
       <p className="font-accent text-eyebrow uppercase tracking-eyebrow text-text-muted">
-        © TrixBia · Feito sob a lua
+        © Bia Tarot · Feito sob a lua
       </p>
     </footer>
   );

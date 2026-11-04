@@ -1,6 +1,6 @@
 /** Preencha para os botões de pedido aparecerem no site. */
 export const contact = {
-  /** Usuário do Instagram, sem @. Ex.: "biatrixtarot" */
+  /** Usuário do Instagram, sem @. Ex.: "biatarot" */
   instagramHandle: "",
   /** WhatsApp com DDI e DDD, só dígitos. Ex.: "5511999999999" */
   whatsappNumber: "",
