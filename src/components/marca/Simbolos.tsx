@@ -77,9 +77,9 @@ export function LuaCrescente({
 }
 
 /** Coração simples (Leitura do Coração). */
-export function Coracao({ size, color }: SimboloProps) {
+export function Coracao({ size, color, className }: SimboloProps) {
   return (
-    <svg width={size} height={size} viewBox="0 0 24 24" aria-hidden="true">
+    <svg width={size} height={size} viewBox="0 0 24 24" aria-hidden="true" className={className}>
       <path
         d="M12 21C5 15 2 11.5 2 8a5 5 0 0 1 10-1 5 5 0 0 1 10 1c0 3.5-3 7-10 13z"
         fill={color}
