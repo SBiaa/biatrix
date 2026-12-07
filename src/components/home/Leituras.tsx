@@ -1,6 +1,12 @@
+import Link from "next/link";
 import { Brilho, Coracao } from "@/components/marca/Simbolos";
 import { linkWhatsApp, mensagemLeitura } from "@/lib/content/contact";
-import { formatarPreco, leituras, type DesenhoLeitura, type Leitura } from "@/lib/content/leituras";
+import {
+  formatarPreco,
+  leiturasDestaque,
+  type DesenhoLeitura,
+  type Leitura,
+} from "@/lib/content/leituras";
 
 /** Carta pequena dos cards. No celular 40×66 (36×60 no Panorama); no computador 50×82. */
 function Carta({
@@ -90,7 +96,7 @@ function CardLeitura({ leitura }: { leitura: Leitura }) {
 
       <div className="flex items-center gap-4 lg:contents">
         <div aria-hidden="true" className="flex items-center lg:order-1 lg:h-[90px] lg:justify-center">
-          <Desenho tipo={leitura.desenho} />
+          <Desenho tipo={leitura.desenho ?? "panorama"} />
         </div>
         <div className="flex flex-col gap-1 lg:contents">
           <h3 className="font-display text-[26px] font-semibold leading-[1.1] lg:order-3 lg:text-[30px]">
@@ -134,10 +140,16 @@ export function Leituras() {
           As leituras
         </h2>
         <div className="flex flex-col gap-5 lg:grid lg:grid-cols-3 lg:items-stretch lg:gap-6">
-          {leituras.map((leitura) => (
+          {leiturasDestaque.map((leitura) => (
             <CardLeitura key={leitura.slug} leitura={leitura} />
           ))}
         </div>
+        <Link
+          href="/leituras"
+          className="self-center text-[16px] font-semibold text-magenta transition-colors duration-fast ease-standard hover:text-ameixa hover:underline"
+        >
+          Ver catálogo completo →
+        </Link>
       </div>
     </section>
   );
