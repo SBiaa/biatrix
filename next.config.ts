@@ -8,6 +8,12 @@ const nextConfig: NextConfig = {
       },
     ],
   },
+  async redirects() {
+    return [
+      // A antiga página de tiragens agora é a seção "As leituras" da home.
+      { source: "/servicos", destination: "/#leituras", permanent: false },
+    ];
+  },
 };
 
 export default nextConfig;

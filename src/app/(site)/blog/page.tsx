@@ -5,7 +5,7 @@ import { getPublishedPosts } from "@/lib/blog/queries";
 
 export const metadata: Metadata = {
   title: "Blog",
-  description: "Textos sobre tarô, astrologia e rituais, direto da TrixBia.",
+  description: "Textos sobre tarô, astrologia e rituais, direto da Bia Tarot.",
 };
 
 function formatDate(date: Date | null): string {

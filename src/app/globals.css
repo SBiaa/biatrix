@@ -1,15 +1,39 @@
 @import "tailwindcss";
 
 /**
- * TrixBia design tokens, mapped into Tailwind v4's CSS-first theme.
- * Source: "TrixBia Design System" brand kit (tokens/colors.css,
- * typography.css, spacing.css, effects.css). Font families reference the
- * next/font variables set on <html> in layout.tsx.
+ * Bia Tarot design tokens, mapped into Tailwind v4's CSS-first theme.
+ * Brand palette and type follow the "Logo Bia Tarot" design canvas.
+ * Font families reference the next/font variables set on <html> in layout.tsx.
  */
 @theme {
   --font-display: var(--font-cormorant), Georgia, serif;
   --font-accent: var(--font-cinzel), "Trajan Pro", serif;
-  --font-body: var(--font-manrope), -apple-system, "Segoe UI", sans-serif;
+  --font-body: var(--font-jost), -apple-system, "Segoe UI", sans-serif;
+
+  /* ---- Bia Tarot brand palette ---- */
+  --color-noite: #150d20;
+  --color-creme: #f6efe6;
+  --color-ameixa: #3b1f3a;
+  --color-magenta: #b0176e;
+  --color-magenta-noite: #e5489b;
+  --color-dourado: #c9a45c;
+
+  /* ---- supporting tones used by the design ---- */
+  --color-tinta: #2a1a2a; /* body text on creme */
+  --color-ameixa-700: #4a3848; /* secondary text on light */
+  --color-ameixa-500: #5e4a5c; /* muted text on light */
+  --color-carta: #2b1a3d; /* back of tarot cards */
+  --color-linha-noite: #6e5a78; /* lines and borders on noite */
+  --color-papel: #fffaf3; /* cards on creme */
+  --color-papel-borda: #e6d8c8; /* card border on creme */
+  --color-lilas: #efe3ec; /* "sobre" band */
+  --color-lilas-300: #d9c6d6; /* photo placeholder */
+  --color-lua: #f3e9dd; /* text on noite */
+  --color-lua-suave: #d8cad6; /* secondary text on noite */
+  --color-lua-link: #e8dce6; /* links on noite */
+  --color-lua-rodape: #c9b8cc; /* footer text on noite */
+  --color-ameixa-claro: #e3d3e0; /* text on ameixa */
+  --color-ameixa-borda: #9c7e98; /* borders on ameixa */
 
   /* ---- ink (deep plum-indigo) ramp — primary neutral ---- */
   --color-ink-50: #f8f4fb;
@@ -65,35 +89,35 @@
   --color-line-art: #221f21;
 
   /* ---- semantic surfaces ---- */
-  --color-surface-canvas: var(--color-paper);
-  --color-surface-page: #fffdf9;
-  --color-surface-card: #ffffff;
-  --color-surface-sunken: var(--color-ink-50);
-  --color-surface-inverse: var(--color-ink-950);
-  --color-surface-overlay: color-mix(in oklab, var(--color-ink-950) 88%, transparent);
+  --color-surface-canvas: var(--color-creme);
+  --color-surface-page: var(--color-creme);
+  --color-surface-card: var(--color-papel);
+  --color-surface-sunken: var(--color-lilas);
+  --color-surface-inverse: var(--color-noite);
+  --color-surface-overlay: color-mix(in oklab, var(--color-noite) 88%, transparent);
 
   /* ---- semantic text ---- */
-  --color-text-primary: var(--color-ink-950);
-  --color-text-secondary: var(--color-mauve-700);
-  --color-text-muted: var(--color-mauve-500);
-  --color-text-on-inverse: var(--color-ink-50);
-  --color-text-link: var(--color-violet-600);
-  --color-text-link-hover: var(--color-violet-500);
+  --color-text-primary: var(--color-ameixa);
+  --color-text-secondary: var(--color-ameixa-700);
+  --color-text-muted: var(--color-ameixa-500);
+  --color-text-on-inverse: var(--color-lua);
+  --color-text-link: var(--color-magenta);
+  --color-text-link-hover: var(--color-ameixa);
 
   /* ---- semantic accents ---- */
-  --color-accent-primary: var(--color-violet-500);
-  --color-accent-primary-hover: var(--color-violet-400);
-  --color-accent-primary-active: var(--color-violet-600);
-  --color-accent-secondary: var(--color-ink-950);
-  --color-accent-secondary-hover: var(--color-ink-800);
-  --color-accent-gold: var(--color-gold-500);
-  --color-accent-ritual: var(--color-magenta-500);
+  --color-accent-primary: var(--color-magenta);
+  --color-accent-primary-hover: #c2187a;
+  --color-accent-primary-active: #8e2a6b;
+  --color-accent-secondary: var(--color-noite);
+  --color-accent-secondary-hover: var(--color-carta);
+  --color-accent-gold: var(--color-dourado);
+  --color-accent-ritual: var(--color-magenta-noite);
 
   /* ---- borders ---- */
-  --color-border-subtle: var(--color-ink-100);
-  --color-border-default: var(--color-mauve-100);
-  --color-border-strong: var(--color-ink-950);
-  --color-border-focus: var(--color-violet-500);
+  --color-border-subtle: var(--color-papel-borda);
+  --color-border-default: var(--color-lilas-300);
+  --color-border-strong: var(--color-ameixa);
+  --color-border-focus: var(--color-magenta);
 
   /* ---- semantic feedback (kept in-family, no generic red/green) ---- */
   --color-state-success: #4b6b4f;
@@ -155,7 +179,17 @@
 
 body {
   background: var(--color-surface-canvas);
-  color: var(--color-text-primary);
+  color: var(--color-tinta);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
 }
 
 /* Rendered Markdown body (blog posts) — brand-styled prose. */
@@ -210,4 +244,10 @@ body {
 .prose-post img {
   border-radius: var(--radius-md);
   margin: 1.5em 0;
+}
+
+/* Foco visível em links e botões (teclado). */
+:focus-visible {
+  outline: 2px solid var(--color-magenta-noite);
+  outline-offset: 3px;
 }

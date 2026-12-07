@@ -1,39 +1,40 @@
-import Image from "next/image";
 import Link from "next/link";
+import { Logo } from "@/components/marca/Logo";
+import { MenuCelular } from "@/components/MenuCelular";
 
-const navLinks = [
-  { href: "/", label: "Início" },
-  { href: "/servicos", label: "Serviços" },
-  { href: "/agendar", label: "Agendar" },
-  { href: "/blog", label: "Blog" },
-  { href: "/mapa-astral", label: "Mapa Astral" },
+const links = [
+  { href: "/#leituras", label: "Leituras" },
+  { href: "/#sobre", label: "Sobre" },
+  { href: "/#astros", label: "Seus astros" },
 ];
 
 export function SiteHeader() {
   return (
-    <header className="sticky top-0 z-20 border-b border-border-subtle bg-surface-canvas/90 backdrop-blur-sm">
-      <div className="mx-auto flex max-w-content items-center justify-between gap-4 px-6 py-3">
-        <Link href="/">
-          <Image
-            src="/brand/logo/trixbia-logo-full.png"
-            alt="TrixBia"
-            width={2793}
-            height={2174}
-            priority
-            className="h-9 w-auto"
-          />
+    <header className="relative bg-noite px-4 py-3.5 md:px-6 md:py-5">
+      <div className="mx-auto flex max-w-content items-center justify-between gap-4">
+        <Link href="/" aria-label="Bia Tarot, página inicial">
+          <Logo />
         </Link>
-        <nav className="flex flex-wrap items-center gap-x-6 gap-y-1 font-body text-body-s font-semibold text-text-secondary">
-          {navLinks.map((link) => (
+
+        <nav aria-label="Principal" className="hidden items-center gap-x-7 md:flex">
+          {links.map((link) => (
             <Link
               key={link.href}
               href={link.href}
-              className="transition-colors duration-fast ease-standard hover:text-accent-primary"
+              className="text-[16px] text-lua-link transition-colors duration-fast ease-standard hover:text-magenta-noite"
             >
               {link.label}
             </Link>
           ))}
+          <Link
+            href="/#leituras"
+            className="rounded-full bg-magenta-noite px-[22px] py-3 text-[16px] font-medium text-noite transition-all duration-fast ease-standard hover:-translate-y-px hover:brightness-110"
+          >
+            Pedir leitura
+          </Link>
         </nav>
+
+        <MenuCelular itens={[...links, { href: "/#leituras", label: "Pedir leitura" }]} />
       </div>
     </header>
   );
