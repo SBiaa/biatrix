@@ -42,7 +42,6 @@ export function CardCatalogo({ leitura }: { leitura: Leitura }) {
 
       <p className="mt-4 text-[13px] uppercase tracking-[0.1em] text-ameixa-500">
         {leitura.cartas}
-        {leitura.duracaoAudio ? ` · ${leitura.duracaoAudio}` : ""}
       </p>
 
       {leitura.posicoes && leitura.posicoes.length > 0 && (

@@ -12,7 +12,6 @@ export interface Leitura {
   descricao?: string;
   /** Ex.: "3 cartas", "8 cartas (4 pra cada caminho)". */
   cartas: string;
-  duracaoAudio?: string;
   /** O que cada carta representa, pra quem quiser ver antes de pedir. */
   posicoes?: string[];
   /** "cigano" só na Mesa Real — todo o resto é Tarô. */
@@ -32,7 +31,6 @@ export const leituras: Leitura[] = [
     titulo: "Uma Pergunta ao Universo",
     resumo: "Uma dúvida, uma resposta clara.",
     cartas: "3 cartas",
-    duracaoAudio: "5 a 8 min de áudio",
     preco: precos.umaPerguntaAoUniverso,
     desenho: "pergunta",
     destaqueHome: true,
@@ -42,7 +40,6 @@ export const leituras: Leitura[] = [
     titulo: "Leitura do Coração",
     resumo: "Amor e relacionamentos.",
     cartas: "5 a 7 cartas",
-    duracaoAudio: "15 a 20 min de áudio",
     preco: precos.leituraDoCoracao,
     desenho: "coracao",
     destaqueHome: true,
@@ -52,7 +49,6 @@ export const leituras: Leitura[] = [
     titulo: "Panorama",
     resumo: "Sua vida inteira na mesa.",
     cartas: "7 a 10 cartas",
-    duracaoAudio: "25 a 35 min de áudio",
     preco: precos.panorama,
     desenho: "panorama",
     destaque: "A mais completa",
@@ -65,7 +61,6 @@ export const leituras: Leitura[] = [
     descricao:
       "Uma leitura voltada pra dentro: menos sobre o futuro, mais sobre desmontar crenças que você carrega sobre si mesma sem nem notar.",
     cartas: "5 cartas",
-    duracaoAudio: "10 a 15 min de áudio",
     posicoes: [
       "O que você acha que é, mas não é",
       "O que vê de positivo em você que não é bem verdade",
@@ -82,7 +77,6 @@ export const leituras: Leitura[] = [
     descricao:
       "Quando você está entre duas opções e não sabe qual escolher, essa leitura compara os dois caminhos lado a lado, carta por carta.",
     cartas: "8 cartas (4 pra cada caminho)",
-    duracaoAudio: "15 a 20 min de áudio",
     posicoes: [
       "O que favorece esse caminho",
       "O que precisa de atenção",
@@ -98,7 +92,6 @@ export const leituras: Leitura[] = [
     descricao:
       "Um panorama mês a mês: boa pra fazer na virada do ano ou em qualquer início de ciclo, pra se planejar com mais clareza.",
     cartas: "14 cartas (ano + desafio + 12 meses)",
-    duracaoAudio: "35 a 45 min de áudio",
     posicoes: [
       "Carta do ano",
       "Desafio do ano",
@@ -124,7 +117,6 @@ export const leituras: Leitura[] = [
     descricao:
       "Parecida com a Panorama, mas com posições fixas: cada carta já nasce com um lugar certo pra olhar, do campo pessoal ao espiritual.",
     cartas: "10 cartas (posições fixas)",
-    duracaoAudio: "30 a 40 min de áudio",
     posicoes: [
       "Campo pessoal",
       "Profissional",
@@ -147,7 +139,6 @@ export const leituras: Leitura[] = [
     descricao:
       "Essa é a única leitura do catálogo com o Baralho Cigano (Lenormand), não o Tarô. 36 cartas cobrindo praticamente tudo: projetos, dinheiro, amor, família, mudanças e mais.",
     cartas: "36 cartas",
-    duracaoAudio: "45 a 60 min de áudio",
     baralho: "cigano",
     preco: precos.mesaReal,
   },
