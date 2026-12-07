@@ -9,4 +9,11 @@ export const precos = {
   umaPerguntaAoUniverso: 20,
   leituraDoCoracao: 50,
   panorama: 70,
+
+  // Catálogo completo (página /leituras) — sugestões, ajuste à vontade.
+  autoconhecimento: 40,
+  escolhaDeCaminhos: 60,
+  mapaDoAno: 100,
+  leituraMaster: 90,
+  mesaReal: 150,
 };
